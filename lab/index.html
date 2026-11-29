@@ -170,7 +170,9 @@ MathJax = {
 
     <main class="site-container">
       <div>
-    <h2 id="text-as-data-tada-research-group">Text-as-Data (TaDa) Research Group</h2>
+    <div class="lab-shell">
+<main class="lab-main">
+<h2 id="text-as-data-tada-research-group">Text-as-Data (TaDa) Research Group</h2>
 <h4 id="interested-in-joining-the-lab"><em>Interested in Joining the Lab?</em></h4>
 
 <p>I welcome inquiries from prospective Ph.D. students, current OU students, and external research collaborators. Please read my <strong><a href="/lab/mentorship/">Mentorship &amp; Advising</a></strong> page before reaching out.</p>
@@ -196,7 +198,6 @@ MathJax = {
 <a href="https://github.com/manika-lamba" class="icon-link" title="GitHub"><i class="fa-brands fa-github"></i></a></p>
 
       </div>
-
     </div>
   </div>
 </div>
@@ -427,7 +428,7 @@ MathJax = {
 </table>
 </div>
 
-<h2 id="how-we-work">How we Work</h2>
+<h2 id="how-we-work">How We Work</h2>
 
 <p><strong>Our Attitude: Interests-Driven Consistency</strong></p>
 
@@ -446,9 +447,83 @@ MathJax = {
 
 <h2 id="tools-we-use">Tools We Use</h2>
 
-<p>Our lab use <strong>Google Colab and Python</strong> for most computational work, with <strong>R</strong> for projects where it is a better fit. We take collaborative notes in <strong>HackMD</strong>, manage references in <strong>Zotero</strong>, and write papers in <strong>Overleaf</strong>. <strong>Discord</strong> is our space for day-to-day conversations. We use <strong>Dropbox</strong> for shared project files and <strong>GitHub</strong> for code and version history.</p>
+<p>Our lab uses <strong>Google Colab and Python</strong> for most computational work, with <strong>R</strong> for projects where it is a better fit. We take collaborative notes in <strong>HackMD</strong>, manage references in <strong>Zotero</strong>, and write papers in <strong>Overleaf</strong>. <strong>Discord</strong> is our space for day-to-day conversations. We use <strong>Dropbox</strong> for shared project files and <strong>GitHub</strong> for code and version history.</p>
 
 <p>You do not need to know every tool before joining. New members receive access to the tools their project needs and an introduction to our shared notes, files, and code repositories.</p>
+
+</main>
+<aside class="lab-sidebar" aria-label="Lab navigation">
+<div class="lab-sidebar-inner">
+
+<p class="lab-toc-title">On this page</p>
+<nav class="lab-toc lab-toc-sections" aria-label="On this page">
+<a href="#text-as-data-tada-research-group">Overview</a>
+<a href="#pi">PI</a>
+<a href="#current-members">Current Members</a>
+<a href="#external-student-collaborators">External Collaborators</a>
+<a href="#past-members">Past Members</a>
+<a href="#how-we-work">How We Work</a>
+<a href="#tools-we-use">Tools We Use</a>
+</nav>
+
+
+<p class="lab-toc-title lab-pages-title">Lab pages</p>
+<nav class="lab-toc lab-page-nav" aria-label="Lab pages">
+<a href="/lab/" class="is-page-current" aria-current="page">Lab Home</a>
+<a href="/lab/mentorship/">Mentorship &amp; Advising</a>
+<a href="/lab/events/">Events &amp; Activities</a>
+</nav>
+</div>
+</aside>
+
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const links = Array.from(document.querySelectorAll('.lab-toc-sections a[href^="#"]'));
+  const pairs = links.map(function (link) {
+    return { link: link, section: document.querySelector(link.getAttribute('href')) };
+  }).filter(function (pair) { return pair.section; });
+
+  if (!pairs.length) return;
+
+  function setActive(id) {
+    pairs.forEach(function (pair) {
+      const active = pair.section.id === id;
+      pair.link.classList.toggle('is-active', active);
+      if (active) pair.link.setAttribute('aria-current', 'location');
+      else pair.link.removeAttribute('aria-current');
+    });
+  }
+
+  function updateActiveSection() {
+    const marker = 150;
+    let current = pairs[0].section;
+    pairs.forEach(function (pair) {
+      if (pair.section.getBoundingClientRect().top <= marker) current = pair.section;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+      current = pairs[pairs.length - 1].section;
+    }
+    setActive(current.id);
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateActiveSection();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', updateActiveSection);
+  updateActiveSection();
+});
+</script>
+
 
 </div>
 
